@@ -127,7 +127,9 @@ async function runPrerender() {
 
   // Generate sitemap.xml
   console.log('🗺️ Generating sitemap.xml...');
-  const sitemapEntries = routes.map((r) => {
+  const blogRoutes = ['/blog', '/blog/encanador-24-horas-curitiba', '/blog/conta-de-agua-alta-vazamento-oculto', '/blog/quanto-custa-desentupir-em-curitiba'];
+  const sitemapRoutes = Array.from(new Set([...routes, ...blogRoutes]));
+  const sitemapEntries = sitemapRoutes.map((r) => {
     const loc = r === '/' ? 'https://www.encanador.servicosnobairro.com.br/' : `https://www.encanador.servicosnobairro.com.br${r}`;
     let priority = '0.6';
     if (r === '/') priority = '1.0';
@@ -135,8 +137,7 @@ async function runPrerender() {
     else if (r.startsWith('/servico/')) priority = '0.9';
     else if (r.startsWith('/cidade/')) priority = '0.7';
 
-    // Only include lastmod if known/relevant (e.g., home page)
-    const lastmodTag = r === '/' ? '<lastmod>2026-04-24</lastmod>' : '';
+    const lastmodTag = '<lastmod>2026-12-09</lastmod>';
 
     return `  <url><loc>${loc}</loc>${lastmodTag}<priority>${priority}</priority></url>`;
   });
@@ -150,7 +151,7 @@ ${sitemapEntries.join('\n')}
   fs.writeFileSync(path.resolve(process.cwd(), 'public', 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
-  console.log('✅ sitemap.xml generated with', routes.length, 'valid indexable URLs.');
+  console.log('✅ sitemap.xml generated with', sitemapRoutes.length, 'valid indexable URLs.');
 }
 
 runPrerender().catch((err) => {

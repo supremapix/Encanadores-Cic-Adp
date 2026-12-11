@@ -201,7 +201,7 @@ const Footer: React.FC = () => {
           <div className="space-y-4">
             <PremiumLogo size="sm" theme="light" />
             <p className="text-slate-300 leading-relaxed text-sm">
-              Empresa curitibana de engenharia hidráulica operada pela **{CONTACT_INFO.companyName}**. Especialistas em caça-vazamento digital de alta tecnologia, desentupimentos rápidos, manutenção predial e laudos oficiais.
+              Empresa curitibana de engenharia hidráulica operada pela <strong>{CONTACT_INFO.companyName}</strong>. Especialistas em caça-vazamento digital de alta tecnologia, desentupimentos rápidos, manutenção predial e laudos oficiais.
             </p>
             <div className="space-y-2 pt-1">
               <div className="flex items-center gap-2.5 text-slate-200 font-extrabold">

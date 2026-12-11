@@ -231,19 +231,19 @@ export const getLocalizedFAQ = (locationOrService: string): FAQItem[] => {
   return [
     {
       question: `A Desentupidora ADP atende encanador e caça-vazamento no bairro/região ${locationOrService}?`,
-      answer: `Sim! Prestamos serviços completos de encanador, caça-vazamento digital com geofone e desentupimento 24h em **${locationOrService}** e imediações, com atendimento residencial, predial e comercial.`
+      answer: `Sim! Prestamos serviços completos de encanador, caça-vazamento digital com geofone e desentupimento 24h em ${locationOrService} e imediações, com atendimento residencial, predial e comercial.`
     },
     {
       question: `Quanto tempo leva o atendimento de encanador em ${locationOrService}?`,
-      answer: `Com unidades volantes estrategicamente distribuídas por Curitiba e proximidade das vias rápidas, nosso tempo de resposta para **${locationOrService}** é ágil e otimizado para emergências hidráulicas.`
+      answer: `Com unidades volantes estrategicamente distribuídas por Curitiba e proximidade das vias rápidas, nosso tempo de resposta para ${locationOrService} é ágil e otimizado para emergências hidráulicas.`
     },
     {
       question: `Quais serviços hidráulicos estão disponíveis em ${locationOrService}?`,
-      answer: `Disponibilizamos caça-vazamento acústico sem quebra, desentupimento de esgoto/pias/ralos, laudo técnico para a Sanepar, limpeza de caixa de gordura e caixa d'água, reparo de válvulas e registros em **${locationOrService}**.`
+      answer: `Disponibilizamos caça-vazamento acústico sem quebra, desentupimento de esgoto/pias/ralos, laudo técnico para a Sanepar, limpeza de caixa de gordura e caixa d'água, reparo de válvulas e registros em ${locationOrService}.`
     },
     {
       question: `Como chamar um encanador urgente em ${locationOrService}?`,
-      answer: `Acione nosso plantão 24h via WhatsApp **(41) 98517-1966** ou ligue **(41) 3345-1194**. Uma equipe técnica será acionada com todo o equipamento necessário para resolver o seu problema na primeira visita.`
+      answer: `Acione nosso plantão 24h via WhatsApp (41) 98517-1966 ou ligue (41) 3345-1194. Uma equipe técnica será acionada com todo o equipamento necessário para resolver o seu problema na primeira visita.`
     }
   ];
 };

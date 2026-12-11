@@ -165,7 +165,7 @@ export const getRouteMetadata = (pathname: string): RouteMeta | null => {
     const service = MAIN_SERVICES.find(s => s.id === slug);
     if (!service) return null;
 
-    const title = `${service.title} em Curitiba 24 Horas | Desentupidora ADP`;
+    const title = service.title.includes('24 Horas') ? `${service.title} em Curitiba | Desentupidora ADP` : `${service.title} em Curitiba 24 Horas | Desentupidora ADP`;
     const description = `Especialista em ${service.title} em Curitiba e Região Metropolitana. Veja como solicitar avaliação, preparar o local e consultar disponibilidade e orçamento com a ADP.`;
     const canonical = `${DOMAIN}/servico/${slug}`;
     const faqs = getLocalizedFAQ(service.title);
@@ -262,7 +262,7 @@ export const getRouteMetadata = (pathname: string): RouteMeta | null => {
     if (!matchBairro) return null;
 
     const title = `Encanador no ${matchBairro} Curitiba 24 Horas | Caça-Vazamento & Desentupimento`;
-    const description = `Serviço de encanador 24h em ${matchBairro} em Curitiba. Localização de vazamentos com geofone digital sem quebrar paredes, desentupimento e laudo Sanepar.`;
+    const description = `Serviço de encanador 24h no ${matchBairro}, em Curitiba. Localização de vazamentos com geofone digital sem quebrar paredes, desentupimento e laudo Sanepar.`;
     const canonical = `${DOMAIN}/bairro/${slug}`;
     const faqs = getLocalizedFAQ(matchBairro);
 
@@ -271,7 +271,7 @@ export const getRouteMetadata = (pathname: string): RouteMeta | null => {
       title,
       description,
       canonical,
-      h1: `Encanador em ${matchBairro} em Curitiba`,
+      h1: `Encanador no ${matchBairro}, em Curitiba`,
       type: 'bairro',
       schemaJson: {
         "@context": "https://schema.org",
@@ -279,7 +279,7 @@ export const getRouteMetadata = (pathname: string): RouteMeta | null => {
           {
             "@type": "Plumber",
             "@id": `${canonical}#service`,
-            "name": `Desentupidora ADP - Encanador em ${matchBairro}`,
+            "name": `Desentupidora ADP - Encanador no ${matchBairro}`,
             "url": canonical,
             "telephone": "+554133451194",
             "priceRange": "$$",

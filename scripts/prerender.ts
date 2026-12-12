@@ -127,7 +127,7 @@ async function runPrerender() {
 
   // Generate sitemap.xml
   console.log('🗺️ Generating sitemap.xml...');
-  const blogRoutes = ['/blog', '/blog/encanador-24-horas-curitiba', '/blog/conta-de-agua-alta-vazamento-oculto', '/blog/quanto-custa-desentupir-em-curitiba', '/blog/desentupidora-perto-de-mim-curitiba', '/blog/encanador-no-cic-curitiba'];
+  const blogRoutes = ['/blog', '/blog/encanador-24-horas-curitiba', '/blog/conta-de-agua-alta-vazamento-oculto', '/blog/quanto-custa-desentupir-em-curitiba', '/blog/desentupidora-perto-de-mim-curitiba', '/blog/encanador-no-cic-curitiba', '/blog/encanador-sao-jose-dos-pinhais', '/blog/vaso-sanitario-entupido-o-que-fazer'];
   const sitemapRoutes = Array.from(new Set([...routes, ...blogRoutes]));
   const sitemapEntries = sitemapRoutes.map((r) => {
     const loc = r === '/' ? 'https://www.encanador.servicosnobairro.com.br/' : `https://www.encanador.servicosnobairro.com.br${r}`;
@@ -137,7 +137,7 @@ async function runPrerender() {
     else if (r.startsWith('/servico/')) priority = '0.9';
     else if (r.startsWith('/cidade/')) priority = '0.7';
 
-    const lastmodTag = '<lastmod>2026-12-10</lastmod>';
+    const lastmodTag = '<lastmod>2026-12-11</lastmod>';
 
     return `  <url><loc>${loc}</loc>${lastmodTag}<priority>${priority}</priority></url>`;
   });

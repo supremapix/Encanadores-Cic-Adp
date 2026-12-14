@@ -127,7 +127,7 @@ async function runPrerender() {
 
   // Generate sitemap.xml
   console.log('🗺️ Generating sitemap.xml...');
-  const blogRoutes = ['/blog', '/blog/encanador-24-horas-curitiba', '/blog/conta-de-agua-alta-vazamento-oculto', '/blog/quanto-custa-desentupir-em-curitiba', '/blog/desentupidora-perto-de-mim-curitiba', '/blog/encanador-no-cic-curitiba', '/blog/encanador-sao-jose-dos-pinhais', '/blog/vaso-sanitario-entupido-o-que-fazer', '/blog/desentupidora-pinhais', '/blog/pia-entupida-caixa-de-gordura'];
+  const blogRoutes = ['/blog', '/blog/encanador-24-horas-curitiba', '/blog/conta-de-agua-alta-vazamento-oculto', '/blog/quanto-custa-desentupir-em-curitiba', '/blog/desentupidora-perto-de-mim-curitiba', '/blog/encanador-no-cic-curitiba', '/blog/encanador-sao-jose-dos-pinhais', '/blog/vaso-sanitario-entupido-o-que-fazer', '/blog/desentupidora-pinhais', '/blog/pia-entupida-caixa-de-gordura', '/blog/desentupidora-colombo', '/blog/cano-estourado-o-que-fazer'];
   const sitemapRoutes = Array.from(new Set([...routes, ...blogRoutes]));
   const sitemapEntries = sitemapRoutes.map((r) => {
     const loc = r === '/' ? 'https://www.encanador.servicosnobairro.com.br/' : `https://www.encanador.servicosnobairro.com.br${r}`;
@@ -137,7 +137,7 @@ async function runPrerender() {
     else if (r.startsWith('/servico/')) priority = '0.9';
     else if (r.startsWith('/cidade/')) priority = '0.7';
 
-    const lastmodTag = '<lastmod>2026-12-12</lastmod>';
+    const lastmodTag = '<lastmod>2026-12-13</lastmod>';
 
     return `  <url><loc>${loc}</loc>${lastmodTag}<priority>${priority}</priority></url>`;
   });
@@ -150,6 +150,26 @@ ${sitemapEntries.join('\n')}
   fs.writeFileSync(path.resolve(process.cwd(), 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.resolve(process.cwd(), 'public', 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+
+
+  // Decode binary assets stored as base64 text (OG JPGs 1200x630 + RealFavicon PNGs)
+  // so they ship as real JPG/PNG files (WhatsApp does not render SVG og:image).
+  const assetsDir = path.resolve(process.cwd(), 'scripts', 'og-assets');
+  const decodeAssets = (dir: string) => {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) decodeAssets(full);
+      else if (entry.name.endsWith('.b64')) {
+        const rel = path.relative(assetsDir, full).replace(/\.b64$/, '');
+        const dest = path.join(distDir, rel);
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        fs.writeFileSync(dest, Buffer.from(fs.readFileSync(full, 'utf-8').trim(), 'base64'));
+        console.log('🖼️ Decoded asset', rel);
+      }
+    }
+  };
+  decodeAssets(assetsDir);
 
   console.log('✅ sitemap.xml generated with', sitemapRoutes.length, 'valid indexable URLs.');
 }

@@ -127,7 +127,7 @@ async function runPrerender() {
 
   // Generate sitemap.xml
   console.log('🗺️ Generating sitemap.xml...');
-  const blogRoutes = ['/blog', '/blog/encanador-24-horas-curitiba', '/blog/conta-de-agua-alta-vazamento-oculto', '/blog/quanto-custa-desentupir-em-curitiba', '/blog/desentupidora-perto-de-mim-curitiba', '/blog/encanador-no-cic-curitiba', '/blog/encanador-sao-jose-dos-pinhais', '/blog/vaso-sanitario-entupido-o-que-fazer', '/blog/desentupidora-pinhais', '/blog/pia-entupida-caixa-de-gordura', '/blog/desentupidora-colombo', '/blog/cano-estourado-o-que-fazer', '/blog/encanador-araucaria', '/blog/ralo-entupido-esgoto-voltando', '/blog/encanador-fazenda-rio-grande', '/blog/desobstrucao-rede-de-esgoto-caixa-de-inspecao', '/blog/encanador-almirante-tamandare', '/blog/hidrojateamento-curitiba-quando-vale-a-pena', '/blog/encanador-campo-largo', '/blog/caca-vazamento-como-funciona-geofone'];
+  const blogRoutes = ['/blog', '/blog/encanador-24-horas-curitiba', '/blog/conta-de-agua-alta-vazamento-oculto', '/blog/quanto-custa-desentupir-em-curitiba', '/blog/desentupidora-perto-de-mim-curitiba', '/blog/encanador-no-cic-curitiba', '/blog/encanador-sao-jose-dos-pinhais', '/blog/vaso-sanitario-entupido-o-que-fazer', '/blog/desentupidora-pinhais', '/blog/pia-entupida-caixa-de-gordura', '/blog/desentupidora-colombo', '/blog/cano-estourado-o-que-fazer', '/blog/encanador-araucaria', '/blog/ralo-entupido-esgoto-voltando', '/blog/encanador-fazenda-rio-grande', '/blog/desobstrucao-rede-de-esgoto-caixa-de-inspecao', '/blog/encanador-almirante-tamandare', '/blog/hidrojateamento-curitiba-quando-vale-a-pena', '/blog/encanador-campo-largo', '/blog/caca-vazamento-como-funciona-geofone', '/blog/encanador-campo-magro', '/blog/desentupimento-condominio-sindico-o-que-fazer'];
   const sitemapRoutes = Array.from(new Set([...routes, ...blogRoutes]));
   const sitemapEntries = sitemapRoutes.map((r) => {
     const loc = r === '/' ? 'https://www.encanador.servicosnobairro.com.br/' : `https://www.encanador.servicosnobairro.com.br${r}`;
@@ -137,7 +137,7 @@ async function runPrerender() {
     else if (r.startsWith('/servico/')) priority = '0.9';
     else if (r.startsWith('/cidade/')) priority = '0.7';
 
-    const lastmodTag = '<lastmod>2026-12-17</lastmod>';
+    const lastmodTag = '<lastmod>2026-12-18</lastmod>';
 
     return `  <url><loc>${loc}</loc>${lastmodTag}<priority>${priority}</priority></url>`;
   });
